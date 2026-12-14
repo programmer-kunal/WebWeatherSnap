@@ -1,23 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Activity,
   Camera,
   Clock,
   BookmarkCheck,
-  MapPin,
-  Droplets,
-  Wind,
-  Gauge,
-  Sun,
-  Trash2,
-  Maximize2,
-  WifiOff,
+  UserCheck,
 } from "lucide-react";
 
-type TabId = "forecasts" | "camera" | "feed" | "offline";
+type TabId = "forecasts" | "camera" | "feed" | "offline" | "my-reports";
 
 interface FeatureTab {
   id: TabId;
@@ -27,6 +21,8 @@ interface FeatureTab {
   title: string;
   description: string;
   highlights: string[];
+  screenshot: string;
+  screenshotAlt: string;
 }
 
 const FEATURE_TABS: FeatureTab[] = [
@@ -43,6 +39,8 @@ const FEATURE_TABS: FeatureTab[] = [
       "Persistent default & last-queried city",
       "Temperature (°C), Humidity (%), Wind (km/h), Pressure (hPa)",
     ],
+    screenshot: "/screenshots/homeScreen.jpg",
+    screenshotAlt: "WeatherSnap Android home screen showing live weather telemetry",
   },
   {
     id: "camera",
@@ -57,6 +55,8 @@ const FEATURE_TABS: FeatureTab[] = [
       "Attach concise field notes to every snap",
       "Pinch-to-zoom full-screen sky photo viewer",
     ],
+    screenshot: "/screenshots/CreateWeather.jpg",
+    screenshotAlt: "WeatherSnap in-app CameraX capture and field note screen",
   },
   {
     id: "feed",
@@ -69,8 +69,10 @@ const FEATURE_TABS: FeatureTab[] = [
     highlights: [
       "City-filtered Live Community Reports Feed",
       "Real-time cross-device updates",
-      "My Reports management with one-tap deletion",
+      "48-hour rolling window keeps every photo current",
     ],
+    screenshot: "/screenshots/AllReports.jpg",
+    screenshotAlt: "WeatherSnap 48-hour live community weather reports feed",
   },
   {
     id: "offline",
@@ -85,183 +87,26 @@ const FEATURE_TABS: FeatureTab[] = [
       "Built for travelers, storm watchers & field observers",
       "Zero account walls or cloud lock-in",
     ],
+    screenshot: "/screenshots/Reports.jpg",
+    screenshotAlt: "WeatherSnap offline saved weather reports journal",
+  },
+  {
+    id: "my-reports",
+    label: "My Reports",
+    icon: UserCheck,
+    badge: "Anonymous Ownership",
+    title: "Manage & Delete Your Reports Anytime",
+    description:
+      "Thanks to zero-friction anonymous UUID sessions, you can review your published community sky reports and delete them in one tap whenever you want.",
+    highlights: [
+      "One-tap owner deletion from cloud feed",
+      "No email, phone number, or password required",
+      "Full control over your published sky captures",
+    ],
+    screenshot: "/screenshots/MyCommunityReports.jpg",
+    screenshotAlt: "WeatherSnap My Community Reports management screen",
   },
 ];
-
-function PhoneMockupScreen({ activeTab }: { activeTab: TabId }) {
-  if (activeTab === "forecasts") {
-    return (
-      <div className="flex h-full flex-col justify-between p-4 bg-[#0C1710]">
-        <div className="space-y-3">
-          <div className="flex items-center justify-between text-xs text-[#9EB1A2]">
-            <span className="inline-flex items-center gap-1 text-[#F4F6EE] font-semibold">
-              <MapPin className="h-3.5 w-3.5 text-[#C5E84A]" />
-              New Delhi, IN
-            </span>
-            <span className="rounded-full bg-[#1B452E] px-2 py-0.5 text-[10px] font-bold text-[#C5E84A]">
-              LIVE
-            </span>
-          </div>
-
-          <div className="rounded-2xl border border-[#C5E84A]/20 bg-[#14241B] p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="font-[family-name:var(--font-jetbrains-mono)] text-3xl font-bold text-[#F4F6EE] whitespace-nowrap">
-                  24.6°C
-                </div>
-                <div className="text-xs text-[#9EB1A2] mt-0.5">Partly Cloudy</div>
-              </div>
-              <Sun className="h-9 w-9 text-[#FED813]" />
-            </div>
-
-            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-xl bg-[#09120D] p-2">
-                <Droplets className="mx-auto h-3.5 w-3.5 text-[#38A5FF]" />
-                <div className="mt-1 font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold text-[#F4F6EE]">
-                  58%
-                </div>
-              </div>
-              <div className="rounded-xl bg-[#09120D] p-2">
-                <Wind className="mx-auto h-3.5 w-3.5 text-[#C5E84A]" />
-                <div className="mt-1 font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold text-[#F4F6EE]">
-                  11.4
-                </div>
-              </div>
-              <div className="rounded-xl bg-[#09120D] p-2">
-                <Gauge className="mx-auto h-3.5 w-3.5 text-[#FED813]" />
-                <div className="mt-1 font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold text-[#F4F6EE]">
-                  1013
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-white/10 bg-[#14241B]/70 p-3 text-center">
-          <p className="text-[11px] text-[#9EB1A2]">
-            Tap <span className="text-[#C5E84A] font-semibold">Snap Sky</span> to attach live camera proof
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (activeTab === "camera") {
-    return (
-      <div className="relative flex h-full flex-col justify-between p-4 bg-gradient-to-b from-[#165C38]/50 via-[#0C1710] to-[#09120D]">
-        <div className="flex items-center justify-between text-[11px]">
-          <span className="rounded-full bg-[#09120D]/80 px-2.5 py-1 font-bold text-[#C5E84A]">
-            CameraX • Live Only
-          </span>
-          <span className="font-[family-name:var(--font-jetbrains-mono)] text-[#F4F6EE]">
-            24.6°C
-          </span>
-        </div>
-
-        {/* Viewfinder Reticle */}
-        <div className="relative mx-auto my-auto flex h-44 w-full items-center justify-center rounded-2xl border border-[#C5E84A]/40 bg-gradient-to-tr from-[#1B452E]/60 to-[#38A5FF]/20">
-          <div className="absolute top-2 left-2 h-4 w-4 border-t-2 border-l-2 border-[#C5E84A] rounded-tl" />
-          <div className="absolute top-2 right-2 h-4 w-4 border-t-2 border-r-2 border-[#C5E84A] rounded-tr" />
-          <div className="absolute bottom-2 left-2 h-4 w-4 border-b-2 border-l-2 border-[#C5E84A] rounded-bl" />
-          <div className="absolute bottom-2 right-2 h-4 w-4 border-b-2 border-r-2 border-[#C5E84A] rounded-br" />
-          <div className="text-center space-y-1 px-4">
-            <Camera className="mx-auto h-7 w-7 text-[#C5E84A]" />
-            <p className="text-[11px] font-medium text-[#F4F6EE]">
-              Live Sky Viewfinder
-            </p>
-            <p className="text-[10px] text-[#9EB1A2]">
-              Gallery uploads disabled for proof integrity
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#C5E84A] bg-[#C5E84A]/20">
-            <div className="h-8 w-8 rounded-full bg-[#C5E84A]" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (activeTab === "feed") {
-    return (
-      <div className="flex h-full flex-col gap-3 p-4 bg-[#0C1710]">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-[#F4F6EE]">
-            Community Feed • 48h
-          </span>
-          <span className="rounded-full bg-[#1B452E] px-2 py-0.5 text-[10px] font-semibold text-[#FED813]">
-            Today
-          </span>
-        </div>
-
-        <div className="rounded-2xl border border-[#C5E84A]/20 bg-[#14241B] p-3 space-y-2">
-          <div className="flex items-center justify-between text-[11px]">
-            <span className="font-semibold text-[#F4F6EE]">New Delhi</span>
-            <span className="text-[#9EB1A2]">14m ago</span>
-          </div>
-          <div className="flex h-20 items-center justify-between rounded-xl bg-gradient-to-r from-[#165C38]/50 to-[#38A5FF]/25 px-3">
-            <span className="text-[11px] font-medium text-[#F4F6EE]">
-              Clear horizon after breeze
-            </span>
-            <Maximize2 className="h-4 w-4 text-[#C5E84A]" />
-          </div>
-          <div className="flex items-center justify-between text-[10px] text-[#9EB1A2]">
-            <span className="font-[family-name:var(--font-jetbrains-mono)] text-[#C5E84A]">
-              24.6°C • 58% RH
-            </span>
-            <span className="inline-flex items-center gap-1 text-[#9EB1A2]">
-              <Trash2 className="h-3 w-3" /> My Report
-            </span>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-white/10 bg-[#14241B]/70 p-3 space-y-1">
-          <div className="flex items-center justify-between text-[11px]">
-            <span className="font-semibold text-[#F4F6EE]">Mumbai</span>
-            <span className="text-[#9EB1A2]">Yesterday</span>
-          </div>
-          <p className="text-[11px] text-[#9EB1A2]">
-            Coastal cloud deck rolling in from the west.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex h-full flex-col gap-3 p-4 bg-[#0C1710]">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-bold text-[#F4F6EE]">
-          Saved Field Notes
-        </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#1B452E] px-2 py-0.5 text-[10px] font-semibold text-[#C5E84A]">
-          <WifiOff className="h-3 w-3" /> Offline
-        </span>
-      </div>
-
-      {[
-        { city: "Leh, Ladakh", temp: "8.2°C", note: "Crisp high-altitude blue sky" },
-        { city: "Munnar, Kerala", temp: "19.4°C", note: "Morning valley mist" },
-        { city: "New Delhi", temp: "24.6°C", note: "Golden-hour cumulus" },
-      ].map((entry) => (
-        <div
-          key={entry.city}
-          className="rounded-2xl border border-white/10 bg-[#14241B] p-3 flex items-center justify-between"
-        >
-          <div>
-            <div className="text-xs font-bold text-[#F4F6EE]">{entry.city}</div>
-            <div className="text-[11px] text-[#9EB1A2]">{entry.note}</div>
-          </div>
-          <span className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold text-[#C5E84A] whitespace-nowrap">
-            {entry.temp}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export function AppShowcase() {
   const [activeTab, setActiveTab] = useState<TabId>("forecasts");
@@ -349,22 +194,28 @@ export function AppShowcase() {
               </AnimatePresence>
             </div>
 
-            {/* Right: Android Phone Mockup Frame */}
+            {/* Right: Sleek Android Phone Frame with Real Screenshot */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-[270px] sm:w-[290px] rounded-[2.6rem] border-[6px] border-[#1B452E] bg-[#09120D] p-2 shadow-[0_25px_70px_rgba(0,0,0,0.65)]">
+              <div className="relative w-[245px] sm:w-[270px] rounded-[2.6rem] border-[6px] border-[#1B452E] bg-[#09120D] p-2 shadow-[0_25px_70px_rgba(0,0,0,0.65)]">
                 {/* Speaker notch */}
                 <div className="mx-auto mb-2 h-1.5 w-16 rounded-full bg-[#14241B]" />
-                <div className="h-[400px] overflow-hidden rounded-[2rem] border border-white/10">
+                <div className="relative aspect-[1220/2712] w-full overflow-hidden rounded-[2rem] border border-white/10 bg-[#0C1710]">
                   <AnimatePresence mode="wait">
                     <motion.div
-                      key={activeTab}
+                      key={currentFeature.id}
                       initial={{ opacity: 0, scale: 0.98 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.98 }}
                       transition={{ duration: 0.25 }}
-                      className="h-full"
+                      className="relative h-full w-full"
                     >
-                      <PhoneMockupScreen activeTab={activeTab} />
+                      <Image
+                        src={currentFeature.screenshot}
+                        alt={currentFeature.screenshotAlt}
+                        fill
+                        className="object-cover object-top"
+                        sizes="(max-width: 640px) 245px, 270px"
+                      />
                     </motion.div>
                   </AnimatePresence>
                 </div>

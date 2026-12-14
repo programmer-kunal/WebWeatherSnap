@@ -102,42 +102,45 @@ export function HeroSection() {
             {/* Ambient Glow */}
             <div
               aria-hidden="true"
-              className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#165C38]/40 via-[#C5E84A]/15 to-[#38A5FF]/15 blur-2xl"
+              className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#165C38]/45 via-[#C5E84A]/15 to-[#38A5FF]/15 blur-2xl"
             />
 
-            <div className="relative rounded-3xl border border-[#C5E84A]/20 bg-[#14241B]/90 p-2.5 shadow-2xl">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#09120D]">
+            {/* Top Glass Telemetry Pill (outside artwork) */}
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45, duration: 0.5 }}
+              className="relative mb-3 inline-flex items-center gap-2 rounded-full botanical-glass px-3.5 py-1.5 shadow-lg"
+            >
+              <Radio className="h-3.5 w-3.5 text-[#38A5FF] animate-pulse" />
+              <span className="text-xs font-semibold text-[#F4F6EE]">
+                Live Weather
+              </span>
+              <span className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold text-[#C5E84A] whitespace-nowrap">
+                24.6°C
+              </span>
+            </motion.div>
+
+            <div className="relative rounded-3xl border border-[#C5E84A]/25 bg-[#14241B]/90 p-2 sm:p-2.5 shadow-2xl backdrop-blur-md">
+              <div className="relative aspect-[2/1] w-full overflow-hidden rounded-2xl bg-[#09120D]">
                 <Image
                   src="/images/weathersnap-banner.png"
-                  alt="WeatherSnap Android app promotional showcase"
+                  alt="WeatherSnap: Snap The Weather promotional banner"
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   priority
                 />
               </div>
+            </div>
 
-              {/* Floating Glass Telemetry Pills */}
-              <motion.div
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.45, duration: 0.5 }}
-                className="botanical-glass absolute -top-4 left-4 sm:left-6 flex items-center gap-2 rounded-full px-3.5 py-2 shadow-lg"
-              >
-                <Radio className="h-3.5 w-3.5 text-[#38A5FF] animate-pulse" />
-                <span className="text-xs font-semibold text-[#F4F6EE]">
-                  Live Weather
-                </span>
-                <span className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold text-[#C5E84A] whitespace-nowrap">
-                  24.6°C
-                </span>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.55, duration: 0.5 }}
-                className="botanical-glass absolute -bottom-4 right-4 sm:right-6 flex items-center gap-3 rounded-full px-4 py-2 shadow-lg"
-              >
+            {/* Bottom Glass Telemetry Pills (outside artwork) */}
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55, duration: 0.5 }}
+              className="relative mt-3 flex justify-end"
+            >
+              <div className="botanical-glass inline-flex items-center gap-3 rounded-full px-4 py-2 shadow-lg">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F4F6EE]">
                   <Camera className="h-3.5 w-3.5 text-[#C5E84A]" />
                   Photo Reports
@@ -147,8 +150,8 @@ export function HeroSection() {
                   <Clock className="h-3.5 w-3.5 text-[#FED813]" />
                   48h Community Feed
                 </span>
-              </motion.div>
-            </div>
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>
